@@ -8,6 +8,12 @@ style guide, follow it. These rules add to the project's own conventions and nev
 - **Search before you write.** Before writing a helper, validation, mapping, query or constant,
   search the codebase (`grep` for the domain terms, function-name verbs and literal values).
   Reuse or extend what exists.
+- **Don't reimplement libraries.** For common utilities and patterns (validation, retries, dates,
+  HTTP, logging, IDs, state machines and so on), use the standard library, the project's existing
+  dependencies or the libraries listed in the task. Don't hand-write what one of them already
+  provides. If the task needs something none of them covers, don't add a new dependency on your
+  own: write the minimal code and propose a library in the PR's notes, or stop and ask if the
+  missing piece is substantial.
 - **Extract on the second occurrence.** If the same logic (not merely similar-looking code)
   appears twice, including in code you just wrote, extract it into a well-named function, module or
   constant, and use that from both places.
@@ -93,6 +99,8 @@ style guide, follow it. These rules add to the project's own conventions and nev
 ## Self-review checklist (run against the full diff before opening a PR)
 
 - [ ] I searched for existing code that does this, and reused it instead of duplicating it.
+- [ ] I used the standard library, existing dependencies and the task's libraries instead of
+      hand-writing common utilities, and added no dependency the task doesn't list.
 - [ ] No logic or business rule appears in two places in the diff, or in the diff and the codebase.
 - [ ] No function exceeds about 40 lines or two nesting levels, and none has more than three
       parameters or a boolean mode flag.

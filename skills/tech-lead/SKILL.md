@@ -146,6 +146,10 @@ The developer reads **only the task file** (plus the code it points to). So ever
   architecture §7.2"; references are for optional background only.
 - **Name exact paths.** List the files to create and the files to modify, and point to an existing
   file whose patterns the developer should copy.
+- **Name the libraries.** Copy from the architecture's *Libraries* table every library the task
+  uses, with its version range, what to use it for, and whether the task must add it to the
+  project's manifest. Only one task adds a given new library; later tasks list it under "Inputs
+  from dependencies".
 - **Spell out behavior.** Give the rules, validations, edge cases and error handling for this task,
   with concrete values.
 - **State what the task provides** (the "Provides" section): the interfaces downstream tasks will

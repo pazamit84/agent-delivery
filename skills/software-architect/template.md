@@ -37,6 +37,14 @@ updated: <YYYY-MM-DD>
   | Rows / growth per year | | |
   | Payload size | | |
 
+**Libraries** (common utilities and patterns this design does not write itself)
+| Need | Library and version | New or existing | Trust evidence (usage, last release, maintainers, advisories, license) |
+|------|---------------------|-----------------|-------------------------------------------------------------------------|
+| Request validation | `zod@^3` | existing | already in `package.json` |
+| Retry with backoff | `<name>@<range>` | new | <weekly downloads, stars, last release date, maintainers, no open high/critical advisories, MIT> |
+
+Hand-written instead of a library: <need → reason (no library passes the checks / too small to justify a dependency)>, or "none".
+
 ## 4. System architecture
 <Caption: what this diagram shows.>
 ```mermaid

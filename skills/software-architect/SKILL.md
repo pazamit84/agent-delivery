@@ -51,6 +51,8 @@ the first line `---` and the next `---`. The gate is **open** only if the file e
    - Adding a new technology or service requires an entry in *Alternatives considered* explaining
      why the existing stack can't do the job.
    - In a greenfield repository, choose a stack and justify it in the same way.
+   - List the third-party libraries already installed (`package.json`, `pyproject.toml`,
+     `requirements*.txt`, `go.mod` and so on), so the design reuses them before adding new ones.
 
 3. **Size the problem.** Turn NFRs and metrics into numbers with back-of-the-envelope estimates:
    peak requests/s, read/write ratio, record counts and growth per year, payload sizes, latency
@@ -112,6 +114,46 @@ higher than your `product_brief_version`), revise the design and reset to `draft
   that several developers can build them independently against agreed contracts.
 - **Prefer the simplest thing.** No microservice, queue, cache or new datastore unless a requirement
   justifies it. Record the simpler options you rejected and why.
+- **Use trusted libraries instead of writing common logic.** See the next section.
+
+## Third-party libraries
+
+The repository should contain the feature's own logic, not reimplementations of solved problems.
+For every common utility or pattern the design needs, pick a library and record it in the
+*Libraries* table of the template (§3). Typical cases are validation and schemas, HTTP clients,
+retries and backoff, dates and time zones, logging, configuration, IDs, caching, rate limiting,
+state machines, dependency injection, queues and job scheduling, and test helpers. For example,
+in Node: `zod`, `p-retry`, `date-fns`, `pino`. In Python: `pydantic`, `tenacity`, `httpx`,
+`structlog`. These are examples, not defaults: each one still has to pass the checks below.
+
+**Order of preference:**
+1. The language's standard library or the project's framework, when it already does the job well.
+2. A library the project already depends on.
+3. A new library that passes every trust check below.
+4. Your own code, only when no library passes, or the need is too small to justify a dependency
+   (don't add a package for a one-line function). Write down which reason applies.
+
+**Trust checks.** A new library must pass all of them. Check the registry page (npm, PyPI…), the
+source repository and an advisory database (GitHub Advisory Database, OSV) for real figures. Don't
+rely on memory.
+- **Widely used:** a large user base for its ecosystem. As a rule of thumb, at least 100k weekly
+  downloads on npm or 1M monthly on PyPI, many dependent projects, and at least 1,000 stars on its
+  repository. A niche domain may justify lower numbers. Say so if you accept them.
+- **Well regarded:** recommended in the ecosystem's own docs or community, and no unresolved
+  pattern of serious complaints in its issues (data loss, security, broken releases).
+- **Maintained:** a release in the last 12 months, issues and pull requests getting answers, not
+  deprecated or archived, and compatible with the project's runtime and framework versions.
+- **Not a single point of failure:** more than one active maintainer, or backed by an organization
+  or foundation.
+- **Safe and usable:** no unpatched high or critical advisories, a license compatible with the
+  project (MIT, Apache-2.0, BSD and similar are fine; flag copyleft licenses as an open question),
+  and type definitions where the project is typed.
+
+If you can't verify a library (for example, without web access), don't guess. Mark it
+*unverified* in the table and add an open question so the user checks it before approving. When
+two libraries pass, pick the one that fits the existing stack and conventions, and record the
+other in *Alternatives considered*. Pin each new library to a version range that matches how the
+project already pins dependencies.
 
 ## Mermaid diagrams
 
@@ -132,6 +174,9 @@ Make sure the diagrams render:
 
 - [ ] Every FR/NFR appears in the traceability table, and every AC has a verifying test level.
 - [ ] Every component has a clear responsibility, owner module/path, interface and owned data.
+- [ ] Every common utility or pattern uses the standard library, an existing dependency or a library
+      in the *Libraries* table, and every new library there passes the trust checks with its
+      evidence recorded (or is marked unverified with an open question).
 - [ ] Every contract is complete (inputs, outputs, errors), with no "TBD" outside Open questions.
 - [ ] Every index maps to a query, and every list endpoint is paginated.
 - [ ] Load estimates are written down, and the design meets them with the headroom stated.

@@ -36,6 +36,11 @@ Write "None" if there are no dependencies.>
 
 **Follow the pattern in:** `<existing file that does something similar>`
 
+**Libraries** (use these; don't reimplement what they provide)
+| Library and version | Use it for | Add to manifest in this task? |
+|---------------------|------------|-------------------------------|
+| `<name>@<range>` | <need> | yes / no (already present) |
+
 **Contracts to implement** (copied verbatim from the architecture; do not change)
 ```<language>
 <signatures / schemas / table DDL / error codes>
