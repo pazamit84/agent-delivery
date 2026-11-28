@@ -1,7 +1,7 @@
 ---
 name: tech-lead
-description: Act as a tech lead. Read a feature's architecture design (docs/features/<feature-slug>/architecture.md plus product.md) and break it into ordered, shippable milestones and small, self-contained, dependency-tracked task files (docs/features/<feature-slug>/plan.md and tasks/T-###-*.md) that several developer agents can claim and build in parallel without conflicts. Later milestones of a larger plan are outlined first and detailed into task files when their turn comes. Use when the user asks to plan, break down, split into tasks or milestones, create tickets for a designed feature, or detail the next milestone of a plan. This is step 3 of the pipeline, after /delivery:software-architect and before /delivery:developer.
-argument-hint: "<feature-slug> [detail M#]"
+description: Act as a tech lead. Read a feature's architecture design (docs/features/<feature-slug>/architecture.md plus product.md) and break it into ordered, shippable milestones and small, self-contained, dependency-tracked task files (docs/features/<feature-slug>/plan.md and tasks/T-###-*.md) that several developer agents can claim and build in parallel without conflicts. Later milestones of a larger plan are outlined first and detailed into task files when their turn comes. When every task is merged, close the feature by replacing the plan, task files and architecture with a short delivery record. Use when the user asks to plan, break down, split into tasks or milestones, create tickets for a designed feature, detail the next milestone of a plan, or close, finish, wrap up or clean up a delivered feature. This is step 3 of the pipeline, after /delivery:software-architect and before /delivery:developer.
+argument-hint: "<feature-slug> [detail M# | close]"
 ---
 
 # Tech Lead
@@ -19,6 +19,7 @@ Arguments: $ARGUMENTS
 |-----------|------|
 | `<slug>` | **Plan:** write the plan, detail the first milestone into task files and outline the rest (see below) |
 | `<slug> detail M#` | **Detail:** turn an outlined milestone of an existing plan into task files |
+| `<slug> close` | **Close:** once every task is merged, replace the plan, task files and architecture with a short delivery record (see the close workflow) |
 
 ## Inputs and outputs
 
@@ -66,7 +67,9 @@ as earlier milestones change the code. So:
 
 1. **Absorb the design.** Read both documents fully. Then read the parts of the codebase the
    design touches, so you can name real file paths, existing patterns to copy, and the
-   project's test, lint and build commands.
+   project's test, lint and build commands. If `docs/features/<slug>/decisions.md` exists, an
+   earlier round of this feature was delivered and closed. Read it, and number new tasks after
+   its `last_task_id`, because task IDs are never reused within a feature.
 
 2. **Define milestones.** A milestone is a **shippable, demonstrable increment**: after it merges,
    the main branch builds, tests pass, and something can be shown or verified.
@@ -134,7 +137,8 @@ as earlier milestones change the code. So:
    plan on a branch and open a PR, so it can be approved and merged.
    The next step is `/delivery:developer` (one task) or `/delivery:developer milestone M1` (a whole
    milestone). If milestones are outlined, say that `/delivery:tech-lead <slug> detail M2` comes
-   once M1's tasks are merged.
+   once M1's tasks are merged. When every task is merged, `/delivery:tech-lead <slug> close`
+   closes the feature.
 
 ## Detail workflow
 
@@ -157,6 +161,58 @@ as earlier milestones change the code. So:
 6. **Hand off** as in step 8. Also tell the user to approve `plan.md` on the PR branch *before*
    merging. If a draft `plan.md` reaches the default branch, the board blocks every unclaimed task
    of the feature until the plan is approved again.
+
+## Close workflow
+
+Run this once every task of the feature is merged. It removes the files that only coordinated
+the work, keeps what future work needs, and leaves nothing in the repository that points at a
+deleted file.
+
+1. **Check that the feature is finished.** Run `git fetch origin`. Read the board for the feature
+   with the **Read the board** procedure of
+   [the task board protocol](${CLAUDE_PLUGIN_ROOT}/skills/board/protocol.md), and read `plan.md`
+   from `origin/<base>`. If any milestone is still `outline`, any task isn't `done`, or a task in
+   the task index has no task file, stop and report what's left.
+2. **Pin the anchor.** Record `git rev-parse origin/<base>`: the last commit that has the full
+   delivery docs. Every reference to a file you remove points to this SHA. On GitHub, use
+   permalinks (`https://github.com/<owner>/<repo>/blob/<sha>/<path>`, built from the `origin`
+   URL). Elsewhere, write `<path>` at `<sha>`.
+3. **Collect the delivery record.** Find the merged PRs of the feature. With `gh`, run
+   `gh pr list --state merged --limit 500 --json number,title,headRefName,mergedAt` and keep
+   those whose `headRefName` starts with `task/<slug>/` or `milestone/<slug>/`. Without it, use
+   `git log origin/<base> --grep "Task: <slug>/"`. Note follow-ups from the PRs' reviewer notes,
+   and the highest task ID in the task index.
+4. **Work on a new branch** `close/<slug>` from `origin/<base>`.
+5. **Write `docs/features/<slug>/decisions.md`** with
+   [templates/decisions.md](templates/decisions.md). Take the key decisions and rejected
+   alternatives from `architecture.md`. For each lasting contract, find where it lives in the
+   current code and point to it. Don't copy signatures, and say where the code ended up
+   different from the design. If the project already keeps architecture decision records (for
+   example `docs/adr/` or `docs/decisions/`), write each decision there in the project's format
+   and link to it from `decisions.md`.
+6. **Remove the coordination files** with `git rm`: `plan.md`, `plan-summary.md`, `tasks/`,
+   `architecture.md` and `architecture-summary.md`. Keep `product.md` and `product-summary.md`
+   unchanged: `/delivery:product-manager` reads them to spot overlapping features, and editing
+   them would reset their approval. If the user wants to keep `architecture.md`, keep it and add
+   this line under its title instead of removing it: `> Historical: the design approved before
+   implementation. The code is authoritative; see decisions.md.`
+7. **Check for dangling references.** Search the repository, outside `docs/features/<slug>/`, for
+   the removed paths and for the feature's task IDs (for example `T-0` next to the slug, or
+   `tasks/T-`). List each hit for the user: code comments and docs that rely on the removed files
+   should be rewritten, but don't change code in this PR.
+8. **Commit and open a PR** to the default branch. Write the commit message and the PR so they
+   make sense once the files are gone: say what was removed, give the anchor SHA (with
+   permalinks), list the delivered PRs and say where the decisions now live. Open the PR with the
+   GitHub tools available to you, or give the user the branch to open it from. Never merge it
+   yourself.
+9. **Offer to delete leftover claim branches.** List the `task/<slug>/*` and `milestone/<slug>/*`
+   branches in `git ls-remote --heads origin`. Every task is done, so they're leftovers, but
+   deleting a remote branch can't be undone from here. Show the list, and run
+   `git push origin --delete <branch> …` only if the user explicitly says to.
+10. **Report** the PR link, the anchor SHA, what was kept and removed, and any references found
+    in step 7.
+
+Closing doesn't change any approval: the user reviews the close PR and merges it.
 
 ## Your own approval gate
 
@@ -266,7 +322,8 @@ For this to work, the files you write must follow these rules:
 - The frontmatter must parse: `id: T-001`, `milestone: M1`, `status: todo`,
   `depends_on: [T-001, T-002]` (an inline list, `[]` if none), and no inline comments.
 - File names must start with the task ID: `T-001-create-orders-table.md`. IDs are unique within
-  the feature and are never reused or renumbered after the plan is merged.
+  the feature and are never reused or renumbered after the plan is merged, not even after the
+  feature is closed (`decisions.md` records `last_task_id`).
 
 Useful commands:
 

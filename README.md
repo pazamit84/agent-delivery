@@ -9,9 +9,20 @@ Each role reads the previous one's output from `docs/features/<feature-slug>/` i
 | 2 | `/delivery:software-architect <slug>` | `product.md`, the codebase | `architecture.md` (design, contracts, mermaid diagrams) + `architecture-summary.md` |
 | 3 | `/delivery:tech-lead <slug> [detail M#]` | `architecture.md`, `product.md`, the codebase | `plan.md` + `plan-summary.md` + `tasks/T-###-*.md` for the detailed milestones |
 | 4 | `/delivery:developer [next \| T-### \| milestone M#]` | one task file | a branch and a pull request |
+| 5 | `/delivery:tech-lead <slug> close` | the merged feature, its PRs, the code | `decisions.md`, and a PR that removes the plan, task files and architecture |
 
 `/delivery:board [status | next | release <task-id> --feature <slug>]` shows the task board and
 releases stale claims.
+
+## Closing a feature
+
+Plan and task files only coordinate the work. Once every task is merged, step 5 replaces them,
+and `architecture.md`, with a short `decisions.md`: what shipped, the key decisions, where each
+part lives in the code, the PRs that delivered it, and a pinned SHA where the full docs can still
+be read. `product.md` stays, so later features can be checked for overlap. Because these files
+are deleted, developers keep commit messages, PR descriptions and code free of bare references
+to them. Task IDs go in a `Task: <slug>/T-004` commit trailer, and any links to delivery docs
+are pinned to a commit SHA.
 
 ## Install
 

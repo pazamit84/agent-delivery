@@ -89,6 +89,9 @@ style guide, follow it. These rules add to the project's own conventions and nev
 
 - Comments explain **why** (a constraint, a trade-off, a link to an issue), never what the next
   line does. Clear names replace most comments.
+- Code and comments never refer to delivery docs (task IDs, milestones, `product.md`,
+  `architecture.md`, the plan). Those files are deleted when the feature is closed. Write the
+  reason itself.
 - No commented-out code, no debug prints or logs, and no leftover TODOs. A real follow-up goes in
   the PR's notes.
 - No unrelated changes: no drive-by refactors, reformatting of untouched code or dependency
@@ -107,6 +110,7 @@ style guide, follow it. These rules add to the project's own conventions and nev
 - [ ] Every name is descriptive, unabbreviated and consistent with the domain terms. No `data`,
       `tmp`, `res`, `x`, `obj`, `mgr` or `cnt`.
 - [ ] No magic numbers or strings, no swallowed errors, no debug leftovers, no commented-out code.
+- [ ] No task IDs, milestones or delivery-doc references in code or comments.
 - [ ] Inputs are validated at the boundary, and edge cases from the task are handled.
 - [ ] No N+1 queries or unbounded lists.
 - [ ] Tests cover every acceptance criterion and error path, and they pass along with lint, type
