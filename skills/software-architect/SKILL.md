@@ -24,7 +24,7 @@ Feature: $ARGUMENTS
 ## Gate check (do this first, before any other work)
 
 Read `docs/features/<feature-slug>/product.md` in the working tree. Its frontmatter is between
-the first line `---` and the next `---`. The gate is **open** only if the file exists and its
+the first line `---` and the next `---`. The gate is open only if the file exists and its
 `status`, lower-cased and with any `# comment` removed, is exactly `approved`.
 
 - **Gate open:** continue.
@@ -32,8 +32,8 @@ the first line `---` and the next `---`. The gate is **open** only if the file e
   a draft. Tell the user the brief's current status. Then ask whether they have reviewed
   `docs/features/<feature-slug>/product.md` and approve it. Only if they **explicitly**
   confirm (for example "approved" or "yes, approve it") do you set `status: approved` in its
-  frontmatter, tell them you did, check the gate again and continue. If they don't confirm, or ask for
-  changes, stop. Never treat silence, "just continue" or "looks good, but…" as approval.
+  frontmatter, tell them you did, check the gate again and continue. If they don't confirm, or
+  ask for changes, stop. Never treat silence, "just continue" or "looks good, but…" as approval.
 
 ## Process
 
@@ -74,23 +74,23 @@ the first line `---` and the next `---`. The gate is **open** only if the file e
    that satisfy it. A requirement with nothing mapped to it is a design gap; fix it.
 
 6. **Write the summary** `architecture-summary.md` from the finished design, using
-   [summary-template.md](summary-template.md). Keep it to 400–600 words, set `source_version` to
-   the design's `version`, and add nothing that isn't in the design. Rewrite the summary every
-   time you change `architecture.md`.
+   [summary-template.md](summary-template.md). Aim for 400–600 words and never go over 700. Set
+   `source_version` to the design's `version`, and add nothing that isn't in the design. Rewrite
+   the summary every time you change `architecture.md`.
 
 7. **Self-review** against the checklist below, then **hand off for approval**: give both paths
-   (suggest the user starts with the summary),
-   the 3–5 key decisions and the top risks. Then state the gate clearly: *the user must review
-   `architecture.md` and approve it, either by setting `status: approved` themselves or by telling
-   you it's approved. Only after that will `/delivery:tech-lead <feature-slug>` run.*
+   (suggest the user starts with the summary), the 3–5 key decisions and the top risks. Then
+   state the gate clearly: *the user must review `architecture.md` and approve it, either by
+   setting `status: approved` themselves or by telling you it's approved. Only after that will `/delivery:tech-lead <feature-slug>` run.*
 
 ## Your own approval gate
 
 `architecture.md` is gate 2. Always write `status: draft`, and **never approve on your own
 initiative**. Set `status: approved` only after the user explicitly confirms they reviewed and
 approve it. If you revise an approved architecture, set `status` back to `draft`, bump `version`
-and add a changelog row, so that the user re-approves it. If the product brief changed after you designed against it (its `version` is
-higher than your `product_brief_version`), revise the design and reset to `draft` in the same way.
+and add a changelog row, so that the user re-approves it. If the product brief changed after you
+designed against it (its `version` is higher than your `product_brief_version`), revise the
+design and reset to `draft` in the same way.
 
 ## Design rules
 
@@ -187,4 +187,5 @@ Make sure the diagrams render:
 - [ ] The rollout is reversible: a feature flag or backward-compatible migration, plus a rollback plan.
 - [ ] Mermaid syntax follows the rules above.
 - [ ] Nothing contradicts the product brief. If you had to deviate, it's flagged as an open question.
-- [ ] `architecture-summary.md` is 700 words or fewer, its `source_version` matches, and it says nothing the design doesn't.
+- [ ] `architecture-summary.md` is about 400–600 words and no more than 700, its
+      `source_version` matches, and it says nothing the design doesn't.
