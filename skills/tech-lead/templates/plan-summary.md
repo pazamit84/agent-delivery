@@ -11,6 +11,7 @@ Summary rules (delete this comment in the output):
 - Derived from plan.md and the task files only. Add nothing that isn't there. If they disagree, plan.md and the task files win.
 - Cite milestone and task IDs (M#, T-###).
 - Don't list every task. Show milestones, the critical path and anything unusual.
+- Mark outlined milestones (no task files yet) as "outline" in the milestones table.
 - No task status: status lives only in the task files and changes as work merges. Point readers to
   `/delivery:board status` for live progress.
 - No `status` field: approval is given on plan.md, not on this file.

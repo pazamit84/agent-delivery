@@ -7,6 +7,12 @@ depends_on: []
 size: S
 ---
 
+<!--
+Template rules (delete this comment in the output):
+- Sections marked "(optional)" are left out entirely when they would be empty. Don't write "None".
+- Every other section appears in every task file.
+-->
+
 # T-001: <title>
 
 ## Context
@@ -23,9 +29,12 @@ who has never seen the architecture. Optional background: [architecture §x](../
 **Out of scope** (handled elsewhere: do not implement)
 - <item> → T-00x
 
-## Inputs from dependencies
-<What already exists once the dependencies are merged: module paths, exported names, signatures.
-Write "None" if there are no dependencies.>
+## Inputs from dependencies (optional)
+<Code that exists once the dependencies are merged. Point to it; don't paste signatures. Read the
+merged code for the exact signatures.>
+| From | Module path | Names used |
+|------|-------------|------------|
+| T-00x | `src/…` | `<exported names>` |
 
 ## Implementation details
 **Files**
@@ -36,12 +45,12 @@ Write "None" if there are no dependencies.>
 
 **Follow the pattern in:** `<existing file that does something similar>`
 
-**Libraries** (use these; don't reimplement what they provide)
+**Libraries** (optional; use these, don't reimplement what they provide)
 | Library and version | Use it for | Add to manifest in this task? |
 |---------------------|------------|-------------------------------|
 | `<name>@<range>` | <need> | yes / no (already present) |
 
-**Contracts to implement** (copied verbatim from the architecture; do not change)
+**Contracts to implement** (optional; copied verbatim from the architecture, do not change)
 ```<language>
 <signatures / schemas / table DDL / error codes>
 ```
@@ -51,8 +60,9 @@ Write "None" if there are no dependencies.>
 - <edge case → expected handling>
 - <error condition → error code / message>
 
-## Provides
-<Interfaces downstream tasks depend on. These are commitments: names, signatures, file paths.>
+## Provides (optional)
+<What downstream tasks rely on: exported names and file paths. These are commitments. Signatures
+are in "Contracts to implement" above; don't repeat them.>
 
 ## Acceptance criteria
 - [ ] <verifiable statement> (AC-n)

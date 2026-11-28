@@ -27,3 +27,6 @@ the arguments ask for:
 - Release deletes a branch on the shared remote. Only release when the user asked for it, and
   follow the protocol's check for work on the branch before deleting anything.
 - Report what you found plainly. If a task file can't be read, say which one and why.
+- The board only shows tasks that have task files. If the user asks about a milestone that has
+  none, it may still be an outline in `plan.md`; it is detailed with
+  `/delivery:tech-lead <slug> detail M#`.
