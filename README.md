@@ -7,7 +7,7 @@ Each role reads the previous one's output from `docs/features/<feature-slug>/` i
 |------|---------|-------|--------|
 | 1 | `/delivery:product-manager <idea>` | your idea, the codebase | `product.md` (requirements with IDs FR-n, NFR-n, AC-n) + `product-summary.md` |
 | 2 | `/delivery:software-architect <slug>` | `product.md`, the codebase | `architecture.md` (design, contracts, mermaid diagrams) + `architecture-summary.md` |
-| 3 | `/delivery:tech-lead <slug>` | `architecture.md`, `product.md` | `plan.md` + `plan-summary.md` + `tasks/T-###-*.md` |
+| 3 | `/delivery:tech-lead <slug> [detail M#]` | `architecture.md`, `product.md`, the codebase | `plan.md` + `plan-summary.md` + `tasks/T-###-*.md` for the detailed milestones |
 | 4 | `/delivery:developer [next \| T-### \| milestone M#]` | one task file | a branch and a pull request |
 
 `/delivery:board [status | next | release <task-id> --feature <slug>]` shows the task board and
@@ -68,8 +68,12 @@ Task tracking uses git only, so several developer agents can work in parallel wi
 - A milestone claim (`milestone/<slug>/M#`) claims all of its open tasks in one atomic push.
 
 The full procedures are in [skills/board/protocol.md](skills/board/protocol.md). Task files are
-self-contained: a developer agent reads only its task file, so the tech lead copies the exact
-contracts into each task. Developers follow
+self-contained: a developer agent reads only its task file and the code it points to. The tech
+lead copies each contract verbatim into the one task that implements it. Tasks that depend on it
+point to the merged code instead of carrying a second copy. For plans with more than two
+milestones, only M1 gets task files at first. Later milestones are outlined in `plan.md` and
+detailed with `/delivery:tech-lead <slug> detail M#` once the code they build on is merged, so their
+file paths and patterns aren't guesses. Developers follow
 [skills/developer/references/coding-standards.md](skills/developer/references/coding-standards.md).
 
 ## License

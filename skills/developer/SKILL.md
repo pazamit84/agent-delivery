@@ -64,10 +64,14 @@ again. Never approve on your own initiative, never work on an unclaimed task, an
    you were given. For "next", it retries on the following task if another agent wins the race.
 
    On success you are checked out on `task/<slug>/<task-id>` and know the task file. If nothing
-   is available, report the board state and stop. If you lost every race, run the procedure
-   again once.
+   is available, report the board state and stop. If the feature's `plan.md` marks later
+   milestones as `outline`, say that they have no task files yet and that the next step is
+   `/delivery:tech-lead <slug> detail M#`. If you lost every race, run the procedure again once.
 4. **Read the task file completely.** Then read the code it points to: the files to modify, the
-   pattern file, and the dependency outputs. Read `architecture.md` only if the task file turns out
+   pattern file, and the code listed under "Inputs from dependencies". The task file names that
+   code but doesn't copy its signatures: the merged code is the source of truth for them. A
+   section missing from the task file means there is nothing for it (no dependencies, libraries,
+   contracts or downstream consumers). Read `architecture.md` only if the task file turns out
    to be insufficient, and if you do, say so in the PR so the tech lead can improve future tasks.
 5. **Learn the local conventions** before writing anything: naming, structure, error handling,
    test style and the utilities already available near the code you'll touch. Find the project's
