@@ -20,8 +20,8 @@ Two files in `docs/features/<feature-slug>/`:
   [summary-template.md](summary-template.md).
 
 `<feature-slug>` is short kebab-case naming the capability (for example `order-history` or
-`sso-login`). The downstream skills (`/delivery:software-architect`, `/delivery:tech-lead`) find your work at this path,
-so do not put it anywhere else.
+`sso-login`). The downstream skills (`/delivery:software-architect`, `/delivery:tech-lead`) find
+your work at this path, so do not put it anywhere else.
 
 ## Process
 
@@ -34,8 +34,8 @@ so do not put it anywhere else.
 
 2. **Close the gaps that matter.** List what you don't know. For each unknown, decide:
    - *Would different answers change scope, a requirement or an acceptance criterion?* If yes, ask
-     the user. Ask in **one** batch of at most 4 questions (use AskUserQuestion when available), with a
-     recommended option for each.
+     the user. Ask in **one** batch of at most 4 questions (use AskUserQuestion when available),
+     with a recommended option for each.
    - Otherwise make a sensible assumption and record it under **Assumptions**.
    - Anything still unresolved goes to **Open questions**, marked blocking or non-blocking.
 
@@ -45,12 +45,13 @@ so do not put it anywhere else.
 4. **Self-review** against the quality bar below and fix anything that fails.
 
 5. **Write the summary** `product-summary.md` from the finished brief, using
-   [summary-template.md](summary-template.md). Keep it to 400–600 words, set `source_version` to
-   the brief's `version`, and add nothing that isn't in the brief. Rewrite the summary every time
-   you change `product.md`, so the two never drift apart.
+   [summary-template.md](summary-template.md). Aim for 400–600 words and never go over 800. Set
+   `source_version` to the brief's `version`, and add nothing that isn't in the brief. Rewrite the
+   summary every time you change `product.md`, so the two never drift apart.
 
-6. **Hand off for approval.** Tell the user both file paths (suggest they start with the summary), summarize scope (MVP versus later) in
-   3–5 bullets, and list any blocking open questions. Then state the gate clearly: *the user must
+6. **Hand off for approval.** Tell the user both file paths (suggest they start with the
+   summary), summarize scope (MVP versus later) in 3–5 bullets, and list any blocking open
+   questions. Then state the gate clearly: *the user must
    review `product.md` and approve it. They can change `status: draft` to `status: approved`
    themselves, or tell you it's approved and you set it. Only after that will
    `/delivery:software-architect <feature-slug>` run.*
@@ -66,8 +67,8 @@ may start.
   good, but…" are not approval.
 - Approval applies to `product.md`. The summary has no `status` and isn't a gate.
 - When you update a brief that is already approved, set `status` back to `draft`, bump
-  `version`, add a changelog row, regenerate the summary, and tell the user it needs re-approval. The architect is blocked
-  again until then.
+  `version`, add a changelog row, regenerate the summary, and tell the user it needs
+  re-approval. The architect is blocked again until then.
 
 ## Rules
 
@@ -99,4 +100,5 @@ may start.
 - [ ] NFRs include numbers.
 - [ ] No implementation decisions slipped in.
 - [ ] Every assumption and open question is written down, with no silent guesses.
-- [ ] `product-summary.md` is 700 words or fewer, its `source_version` matches, and it says nothing the brief doesn't.
+- [ ] `product-summary.md` is about 400–600 words and no more than 800, its `source_version`
+      matches, and it says nothing the brief doesn't.

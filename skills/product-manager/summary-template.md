@@ -7,7 +7,7 @@ updated: <YYYY-MM-DD>
 
 <!--
 Summary rules (delete this comment in the output):
-- A 2–3 minute read: 400–600 words, hard cap 700, tables included.
+- A 2–3 minute read: 400–600 words, hard cap 800, tables included.
 - Derived from product.md only. Add nothing that isn't there. If the two disagree, product.md wins.
 - Cite IDs (FR-n, AC-n, Q-n) so the reader can jump to the details in product.md.
 - Bullets and short tables, no long prose. Leave out the full AC table and the changelog.

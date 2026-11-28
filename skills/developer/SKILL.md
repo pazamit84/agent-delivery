@@ -1,6 +1,6 @@
 ---
 name: developer
-description: Act as a software developer working from the task board. By default, claim the next available (unblocked, unclaimed) task. Alternatively take a specific task ID, or claim and execute an entire milestone. Implement the work on its own branch to strict coding standards (no duplication, small functions, descriptive names, tests) and open a pull request. Use when asked to develop, implement, pick up, work on or execute the next task, a task ID such as T-004, or a milestone such as M2. This is step 4 of the pipeline, after /delivery:tech-lead.
+description: Act as a software developer working from the task board. By default, claim the next available (unblocked, unclaimed) task. Alternatively take a specific task ID, or claim and execute an entire milestone. Implement the work on its own branch to strict coding standards (no duplication, small functions, descriptive names, tests) and open a pull request. Use when asked to pick up, claim, work on or implement a task from the delivery task board: the next task, a task ID such as T-004, or a milestone such as M2. Not for general coding requests that don't refer to a planned task. This is step 4 of the pipeline, after /delivery:tech-lead.
 argument-hint: "[next | T-### | milestone M#] [--feature <slug>] [--base <branch>]"
 ---
 
@@ -36,9 +36,9 @@ you have a name, use it as the agent name in claims, so they show who made them.
 ## Approval gate
 
 You may only implement tasks from a plan that the user has approved: `docs/features/<slug>/plan.md`
-must have `status: approved` **on the default branch**. The task board protocol enforces this.
+must have `status: approved` on the default branch. The task board protocol enforces this.
 Tasks of unapproved plans show as `awaiting-approval`, and claiming them stops with
-`Gate closed: …`. When that happens, **stop** and ask the user whether they approve the plan.
+`Gate closed: …`. When that happens, stop and ask the user whether they approve the plan.
 If they explicitly confirm, offer to set `status: approved` in `plan.md` on a branch and open a PR.
 You never push to the default branch, so the user merges it, and then you run `/delivery:developer`
 again. Never approve on your own initiative, never work on an unclaimed task, and don't pass
@@ -61,12 +61,13 @@ again. Never approve on your own initiative, never work on an unclaimed task, an
 1. **Prepare.** Start from a clean working tree (commit or stash any changes). Run `git fetch origin`.
 2. **Look at the board** with the **Status** procedure (limited to `--feature` if given).
 3. **Claim** with the **Claim a task** procedure: the next available task, or the specific task
-   you were given. For "next", it retries on the following task if another agent wins the race.
+   you were given. For "next", the procedure already retries up to 5 times if other agents win
+   the race. Don't add retries of your own.
 
    On success you are checked out on `task/<slug>/<task-id>` and know the task file. If nothing
-   is available, report the board state and stop. If the feature's `plan.md` marks later
-   milestones as `outline`, say that they have no task files yet and that the next step is
-   `/delivery:tech-lead <slug> detail M#`. If you lost every race, run the procedure again once.
+   is available, or you lost every race, report the board state and stop. If the feature's
+   `plan.md` marks later milestones as `outline`, say that they have no task files yet and that
+   the next step is `/delivery:tech-lead <slug> detail M#`.
 4. **Read the task file completely.** Then read the code it points to: the files to modify, the
    pattern file, and the code listed under "Inputs from dependencies". The task file names that
    code but doesn't copy its signatures: the merged code is the source of truth for them. A
@@ -137,7 +138,7 @@ Feature: <slug> · Task: <slug>/<task-id> · Spec: [task file at <short sha>](<p
 1. **Prepare** as in step 1 above.
 2. **Claim the milestone** with the **Claim a milestone** procedure. This claims every
    not-done task in the milestone plus the branch `milestone/<slug>/M2`, in one all-or-nothing
-   push, and gives the **execution order**. It refuses if any of the milestone's tasks is
+   push, and gives the execution order. It refuses if any of the milestone's tasks is
    already claimed by someone else, or if a task depends on unfinished work outside the
    milestone. In that case, report why and offer single-task mode instead.
 3. **For each task, in the printed order**, run single-task steps 4–9 (read, learn conventions,
@@ -151,8 +152,8 @@ Feature: <slug> · Task: <slug>/<task-id> · Spec: [task file at <short sha>](<p
    above) and lists the milestone's exit criteria written out in full.
 6. **If you must stop partway through**, push and open the PR with the completed tasks only
    (each with `status: done`). Then release each task you didn't start with the **Release**
-   procedure. Any task you started but didn't finish is listed
-   in the PR as incomplete and keeps `status: todo`.
+   procedure. Any task you started but didn't finish is listed in the PR as incomplete and keeps
+   `status: todo`.
 
 ## When the spec is wrong or unclear
 
@@ -160,7 +161,7 @@ Feature: <slug> · Task: <slug>/<task-id> · Spec: [task file at <short sha>](<p
   note it in the PR.
 - **Gap that affects behavior or a contract** (an ambiguous rule, a contract that conflicts with
   the existing code, a dependency that didn't provide what was promised): don't invent the
-  answer. Push what you have, open a **draft** PR that asks precise questions with proposed
+  answer. Push what you have, open a draft PR that asks precise questions with proposed
   options, keep the claim, and report back to the user.
 - **The task can't be done at all** (for example, it was planned against code that no longer
   exists): push nothing, release the task with the **Release** procedure, and explain why.
