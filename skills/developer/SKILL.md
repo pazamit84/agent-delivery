@@ -85,24 +85,45 @@ again. Never approve on your own initiative, never work on an unclaimed task, an
    standards, and against every acceptance criterion in the task file. Refactor until it passes.
 9. **Mark the task done** with the **Mark done** procedure, and include that change in your
    commit. Merging the PR is what makes the task done and unblocks its dependents.
-10. **Commit and push.** Use focused commits with messages like `T-004: add cursor pagination to
-    GET /orders`, then run `git push -u origin task/<slug>/<task-id>`.
+10. **Commit and push.** Use focused commits written as the next section describes, then run
+    `git push -u origin task/<slug>/<task-id>`.
 11. **Open the PR** against the default branch (or the `--base` the plan lives on). Use the GitHub
-    tools available to you (GitHub MCP `create_pull_request`, or `gh pr create`). If the repository
-    has a PR template, follow it. Otherwise use the body below.
+    tools available to you (GitHub MCP `create_pull_request`, or `gh pr create`). Title it with
+    the task title. If the repository has a PR template, follow it, keeping the rules in the next
+    section. Otherwise use the body below.
 12. **Report** the PR link, what was done, any deviations or spec gaps, and any follow-ups.
+
+### Write history that outlives the delivery docs
+
+When a feature is finished, `/delivery:tech-lead <slug> close` deletes its task files and plan and
+condenses `architecture.md`. Commits, PR descriptions and code stay forever, so they must make
+sense without those files:
+
+- **Commit messages** describe the change in plain words, and the subject never relies on a task
+  ID: `Add cursor pagination to GET /orders`. Put the reference in a trailer on the last line:
+  `Task: <slug>/T-004`.
+- **The PR title and body** stand on their own. Say what changed and why in full sentences.
+  Write acceptance criteria and rules out in full: an ID such as `AC-3` or `§7.2` may follow in
+  parentheses but never replaces the text. Don't write "see the task file" or "as the
+  architecture says".
+- **Link delivery docs only with a pinned reference**: the path plus the commit SHA of
+  `origin/<base>` (`git rev-parse origin/<base>` after fetching). On GitHub, use a permalink,
+  `https://github.com/<owner>/<repo>/blob/<sha>/<path>`, built from the `origin` URL. A link to a
+  branch or a bare path breaks once the file is deleted.
+- **Code and code comments** never mention task IDs, milestones, `product.md`, `architecture.md`
+  or the plan. If a comment needs the reason for something, write the reason.
 
 ### PR body
 
 ```markdown
-## T-004: <task title>
-Feature: <slug> · Milestone: <M#> · Task file: docs/features/<slug>/tasks/<file>.md
+## <task title>
+Feature: <slug> · Task: <slug>/<task-id> · Spec: [task file at <short sha>](<pinned link>)
 
 ### Summary
-<what changed and why, 2–5 bullets>
+<what changed and why, 2–5 bullets, understandable without the task file>
 
 ### Acceptance criteria
-- [x] <copied from task file, each ticked only if verified>
+- [x] <the criterion written out in full> (AC-n), each ticked only if verified
 
 ### Tests
 <what was added, and the commands run with their result>
@@ -120,13 +141,14 @@ Feature: <slug> · Milestone: <M#> · Task file: docs/features/<slug>/tasks/<fil
    already claimed by someone else, or if a task depends on unfinished work outside the
    milestone. In that case, report why and offer single-task mode instead.
 3. **For each task, in the printed order**, run single-task steps 4–9 (read, learn conventions,
-   implement, verify, self-review, mark done), then commit that task separately with the prefix
-   `T-00x:`. Run the test suite after each task, because later tasks build on earlier ones.
+   implement, verify, self-review, mark done), then commit that task separately, with its own
+   `Task: <slug>/T-00x` trailer. Run the test suite after each task, because later tasks build
+   on earlier ones.
 4. **Re-check for duplication across the whole milestone diff** before opening the PR. Tasks
    written in sequence are where copy-paste creeps in.
-5. **Push** `milestone/<slug>/M2` and **open one PR** titled `[<slug>] M2: <milestone goal>`. Its
-   body has a section per task (the same structure as the PR body above) and lists the milestone's
-   exit criteria.
+5. **Push** `milestone/<slug>/M2` and **open one PR** titled with the milestone goal in plain
+   words (not just "M2"). Its body has a section per task (the same structure as the PR body
+   above) and lists the milestone's exit criteria written out in full.
 6. **If you must stop partway through**, push and open the PR with the completed tasks only
    (each with `status: done`). Then release each task you didn't start with the **Release**
    procedure. Any task you started but didn't finish is listed

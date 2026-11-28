@@ -51,6 +51,9 @@ the first line `---` and the next `---`. The gate is **open** only if the file e
    - Adding a new technology or service requires an entry in *Alternatives considered* explaining
      why the existing stack can't do the job.
    - In a greenfield repository, choose a stack and justify it in the same way.
+   - If `docs/features/<feature-slug>/decisions.md` exists, an earlier round of this feature was
+     delivered and closed. Read it and the code it points to, and build on those decisions or
+     say in *Alternatives considered* why you're changing one.
    - List the third-party libraries already installed (`package.json`, `pyproject.toml`,
      `requirements*.txt`, `go.mod` and so on), so the design reuses them before adding new ones.
 
