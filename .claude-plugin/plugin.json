@@ -1,9 +1,9 @@
 {
   "name": "delivery",
-  "version": "1.3.1",
+  "version": "2.0.0",
   "description": "A multi-agent delivery pipeline: product brief, architecture, task plan and parallel developer agents, with approval gates and a git-only task board.",
   "author": { "name": "paz" },
   "repository": "https://github.com/pazamit84/agent-delivery",
   "license": "MIT",
-  "keywords": ["product-manager", "architecture", "planning", "task-board", "multi-agent"]
+  "keywords": ["product-spec","architecture", "planning", "task-board", "multi-agent"]
 }

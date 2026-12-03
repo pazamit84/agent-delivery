@@ -1,6 +1,6 @@
 # Detail workflow
 
-Use this for `/delivery:tech-lead <slug> detail M#`: turn an outlined milestone of an existing plan
+Use this for `/delivery:plan <slug> detail M#`: turn an outlined milestone of an existing plan
 into task files. The steps refer to the plan workflow and rules in [SKILL.md](SKILL.md).
 
 1. **Start from the latest code.** Run `git fetch origin` and work on a new branch from the

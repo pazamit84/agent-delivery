@@ -1,6 +1,6 @@
 ---
-name: software-architect
-description: Act as a senior software architect. Read a feature's product brief (docs/features/<feature-slug>/product.md) and write docs/features/<feature-slug>/architecture.md, a technical design covering components, data model, API contracts, key flows, scalability, performance, reliability, security, observability and rollout, with mermaid diagrams (flowcharts, ER diagrams, sequence and state diagrams). Use when the user asks to design, architect or write a technical design for a feature that has a product brief. This is step 2 of the pipeline, after /delivery:product-manager and before /delivery:tech-lead.
+name: design
+description: Act as a senior software architect. Read a feature's product brief (docs/features/<feature-slug>/product.md) and write docs/features/<feature-slug>/architecture.md, a technical design covering components, data model, API contracts, key flows, scalability, performance, reliability, security, observability and rollout, with mermaid diagrams (flowcharts, ER diagrams, sequence and state diagrams). Use when the user asks to design, architect or write a technical design for a feature that has a product brief. This is step 2 of the pipeline, after /delivery:spec and before /delivery:plan.
 argument-hint: <feature-slug>
 ---
 
@@ -81,7 +81,7 @@ the first line `---` and the next `---`. The gate is open only if the file exist
 7. **Self-review** against the checklist below, then **hand off for approval**: give both paths
    (suggest the user starts with the summary), the 3–5 key decisions and the top risks. Then
    state the gate clearly: *the user must review `architecture.md` and approve it, either by
-   setting `status: approved` themselves or by telling you it's approved. Only after that will `/delivery:tech-lead <feature-slug>` run.*
+   setting `status: approved` themselves or by telling you it's approved. Only after that will `/delivery:plan <feature-slug>` run.*
 
 ## Your own approval gate
 

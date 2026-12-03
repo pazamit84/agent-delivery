@@ -10,7 +10,7 @@ updated: <YYYY-MM-DD>
 # <Feature name>: Architecture Design
 
 > **Approval gate:** `status` stays `draft` until the user reviews this document and approves it,
-> either by setting `approved` themselves or by explicitly telling Claude to. `/delivery:tech-lead` refuses to
+> either by setting `approved` themselves or by explicitly telling Claude to. `/delivery:plan` refuses to
 > run until then. Any later change to this document resets `status` to `draft` and needs a new approval.
 
 ## 1. Overview

@@ -1,7 +1,7 @@
 ---
-name: tech-lead
-description: Act as a tech lead. Read a feature's architecture design (docs/features/<feature-slug>/architecture.md plus product.md) and break it into ordered, shippable milestones and small, self-contained, dependency-tracked task files (docs/features/<feature-slug>/plan.md and tasks/T-###-*.md) that several developer agents can claim and build in parallel without conflicts. Later milestones of a larger plan are outlined first and detailed into task files when their turn comes. When every task is merged, close the feature by replacing the plan, task files and architecture with a short delivery record. Use when the user asks to plan, break down, split into tasks or milestones, create tickets for a designed feature, detail the next milestone of a plan, or close, finish, wrap up or clean up a delivered feature. This is step 3 of the pipeline, after /delivery:software-architect and before /delivery:developer.
-argument-hint: "<feature-slug> [detail M# | close]"
+name: plan
+description: Act as a tech lead. Read a feature's architecture design (docs/features/<feature-slug>/architecture.md plus product.md) and break it into ordered, shippable milestones and small, self-contained, dependency-tracked task files (docs/features/<feature-slug>/plan.md and tasks/T-###-*.md) that several developer agents can claim and build in parallel without conflicts. Later milestones of a larger plan are outlined first and detailed into task files when their turn comes. Use when the user asks to plan, break down, split into tasks or milestones, create tickets for a designed feature, or detail the next milestone of a plan. This is step 3 of the pipeline, after /delivery:design and before /delivery:implement.
+argument-hint: "<feature-slug> [detail M#]"
 ---
 
 # Tech Lead
@@ -19,9 +19,8 @@ Arguments: $ARGUMENTS
 |-----------|------|
 | `<slug>` | **Plan:** write the plan, detail the first milestone into task files and outline the rest. Follow the plan workflow below. |
 | `<slug> detail M#` | **Detail:** turn an outlined milestone of an existing plan into task files. Read [detail.md](detail.md) and follow it. |
-| `<slug> close` | **Close:** once every task is merged, replace the plan, task files and architecture with a short delivery record. Read [close.md](close.md) and follow it. |
 
-Every mode starts with the gate check below.
+Both modes start with the gate check below.
 
 ## Inputs and outputs
 
@@ -62,7 +61,7 @@ as earlier milestones change the code. So:
   demo, plus each of its tasks in the task index with ID, title, size, `depends_on` and the
   contracts it implements, and its ACs in the coverage matrix. It has no task files yet. Its task
   IDs are reserved. The task board only sees task files, so nobody can claim its tasks.
-- Detail a milestone with `/delivery:tech-lead <slug> detail M#` once the tasks it depends on are
+- Detail a milestone with `/delivery:plan <slug> detail M#` once the tasks it depends on are
   merged, usually when the previous milestone is done.
 
 ## Plan workflow
@@ -142,11 +141,11 @@ as earlier milestones change the code. So:
    and the task files and approve them, either by setting `status: approved` in `plan.md`
    themselves or by telling you it's approved. The approved plan must then be merged into the
    default branch, because the task board reads both the approval and task status from there.
-   Until both have happened, `/delivery:developer` cannot claim anything.* Offer to commit the
+   Until both have happened, `/delivery:implement` cannot claim anything.* Offer to commit the
    plan on a branch and open a PR, so it can be approved and merged.
-   The next step is `/delivery:developer` (one task) or `/delivery:developer milestone M1` (a whole
-   milestone). If milestones are outlined, say that `/delivery:tech-lead <slug> detail M2` comes
-   once M1's tasks are merged. When every task is merged, `/delivery:tech-lead <slug> close`
+   The next step is `/delivery:implement` (one task) or `/delivery:implement milestone M1` (a whole
+   milestone). If milestones are outlined, say that `/delivery:plan <slug> detail M2` comes
+   once M1's tasks are merged. When every task is merged, `/delivery:close <slug>`
    closes the feature.
 
 ## Your own approval gate
