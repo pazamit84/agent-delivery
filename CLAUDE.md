@@ -9,8 +9,8 @@ It contains only skills (Markdown), with no code, build or tests. `README.md` de
   installed copies don't update.
 - `.claude-plugin/marketplace.json`: lists this repository (`"source": "./"`) as the plugin.
 - `skills/<name>/SKILL.md`: one skill per pipeline step (`spec`, `design`, `plan`, `implement`,
-  `close`), plus `board`. Skills are named after the action they perform, not a role. They are
-  invoked as `/delivery:<name>`, so refer to them with that prefix.
+  `close`), plus `board`. Skills are invoked as `/delivery:<name>`, so refer to them with that
+  prefix.
 - `skills/board/protocol.md`: the git-only task board, used by `board`, `implement` and `close`.
 - `skills/plan/detail.md`: the plan skill's less common detail mode, read only when that mode is
   invoked. `skills/plan/examples/` holds a finished task file as a model.
