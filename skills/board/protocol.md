@@ -55,7 +55,7 @@ Sort tasks by feature, then milestone number, then task number (`M2` before `M10
 
 Read the board, then print one row per task in sorted order with these columns: state, feature,
 id, milestone, depends on (`-` if none), title. End with a count per state. If there are no task
-files, say: "No tasks found on the base branch. Has the tech-lead plan been merged?"
+files, say: "No tasks found on the base branch. Has the plan from /delivery:plan been merged?"
 
 ## Next
 

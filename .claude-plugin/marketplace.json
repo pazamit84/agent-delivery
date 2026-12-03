@@ -6,7 +6,7 @@
     {
       "name": "delivery",
       "source": "./",
-      "description": "Product manager → software architect → tech lead → developer pipeline with approval gates and a git-only task board."
+      "description": "Spec → design → plan → implement → close pipeline with approval gates and a git-only task board."
     }
   ]
 }

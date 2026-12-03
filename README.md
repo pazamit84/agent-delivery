@@ -1,15 +1,15 @@
 # delivery: a multi-agent delivery pipeline for Claude Code
 
-A Claude Code plugin that takes a feature from idea to merged pull requests through four roles.
-Each role reads the previous one's output from `docs/features/<feature-slug>/` in your repository.
+A Claude Code plugin that takes a feature from idea to merged pull requests in five steps.
+Each step reads the previous one's output from `docs/features/<feature-slug>/` in your repository.
 
 | Step | Command | Reads | Writes |
 |------|---------|-------|--------|
-| 1 | `/delivery:product-manager <idea>` | your idea, the codebase | `product.md` (requirements with IDs FR-n, NFR-n, AC-n) + `product-summary.md` |
-| 2 | `/delivery:software-architect <slug>` | `product.md`, the codebase | `architecture.md` (design, contracts, mermaid diagrams) + `architecture-summary.md` |
-| 3 | `/delivery:tech-lead <slug> [detail M#]` | `architecture.md`, `product.md`, the codebase | `plan.md` + `plan-summary.md` + `tasks/T-###-*.md` for the detailed milestones |
-| 4 | `/delivery:developer [next \| T-### \| milestone M#]` | one task file | a branch and a pull request |
-| 5 | `/delivery:tech-lead <slug> close` | the merged feature, its PRs, the code | `decisions.md`, and a PR that removes the plan, task files and architecture |
+| 1 | `/delivery:spec <idea>` | your idea, the codebase | `product.md` (requirements with IDs FR-n, NFR-n, AC-n) + `product-summary.md` |
+| 2 | `/delivery:design <slug>` | `product.md`, the codebase | `architecture.md` (design, contracts, mermaid diagrams) + `architecture-summary.md` |
+| 3 | `/delivery:plan <slug> [detail M#]` | `architecture.md`, `product.md`, the codebase | `plan.md` + `plan-summary.md` + `tasks/T-###-*.md` for the detailed milestones |
+| 4 | `/delivery:implement [next \| T-### \| milestone M#]` | one task file | a branch and a pull request |
+| 5 | `/delivery:close <slug>` | the merged feature, its PRs, the code | `decisions.md`, and a PR that removes the plan, task files and architecture |
 
 `/delivery:board [status | next | release <task-id> --feature <slug>]` shows the task board and
 releases stale claims.
@@ -83,9 +83,9 @@ self-contained: a developer agent reads only its task file and the code it point
 lead copies each contract verbatim into the one task that implements it. Tasks that depend on it
 point to the merged code instead of carrying a second copy. For plans with more than two
 milestones, only M1 gets task files at first. Later milestones are outlined in `plan.md` and
-detailed with `/delivery:tech-lead <slug> detail M#` once the code they build on is merged, so their
+detailed with `/delivery:plan <slug> detail M#` once the code they build on is merged, so their
 file paths and patterns aren't guesses. Developers follow
-[skills/developer/references/coding-standards.md](skills/developer/references/coding-standards.md).
+[skills/implement/references/coding-standards.md](skills/implement/references/coding-standards.md).
 
 ## License
 

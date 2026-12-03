@@ -1,6 +1,6 @@
 ---
-name: developer
-description: Act as a software developer working from the task board. By default, claim the next available (unblocked, unclaimed) task. Alternatively take a specific task ID, or claim and execute an entire milestone. Implement the work on its own branch to strict coding standards (no duplication, small functions, descriptive names, tests) and open a pull request. Use when asked to pick up, claim, work on or implement a task from the delivery task board: the next task, a task ID such as T-004, or a milestone such as M2. Not for general coding requests that don't refer to a planned task. This is step 4 of the pipeline, after /delivery:tech-lead.
+name: implement
+description: Act as a software developer working from the task board. By default, claim the next available (unblocked, unclaimed) task. Alternatively take a specific task ID, or claim and execute an entire milestone. Implement the work on its own branch to strict coding standards (no duplication, small functions, descriptive names, tests) and open a pull request. Use when asked to pick up, claim, work on or implement a task from the delivery task board: the next task, a task ID such as T-004, or a milestone such as M2. Not for general coding requests that don't refer to a planned task. This is step 4 of the pipeline, after /delivery:plan and before /delivery:close.
 argument-hint: "[next | T-### | milestone M#] [--feature <slug>] [--base <branch>]"
 ---
 
@@ -40,7 +40,7 @@ must have `status: approved` on the default branch. The task board protocol enfo
 Tasks of unapproved plans show as `awaiting-approval`, and claiming them stops with
 `Gate closed: …`. When that happens, stop and ask the user whether they approve the plan.
 If they explicitly confirm, offer to set `status: approved` in `plan.md` on a branch and open a PR.
-You never push to the default branch, so the user merges it, and then you run `/delivery:developer`
+You never push to the default branch, so the user merges it, and then you run `/delivery:implement`
 again. Never approve on your own initiative, never work on an unclaimed task, and don't pass
 `--base` to point at an unapproved branch to get around the gate.
 
@@ -67,7 +67,7 @@ again. Never approve on your own initiative, never work on an unclaimed task, an
    On success you are checked out on `task/<slug>/<task-id>` and know the task file. If nothing
    is available, or you lost every race, report the board state and stop. If the feature's
    `plan.md` marks later milestones as `outline`, say that they have no task files yet and that
-   the next step is `/delivery:tech-lead <slug> detail M#`.
+   the next step is `/delivery:plan <slug> detail M#`.
 4. **Read the task file completely.** Then read the code it points to: the files to modify, the
    pattern file, and the code listed under "Inputs from dependencies". The task file names that
    code but doesn't copy its signatures: the merged code is the source of truth for them. A
@@ -96,7 +96,7 @@ again. Never approve on your own initiative, never work on an unclaimed task, an
 
 ### Write history that outlives the delivery docs
 
-When a feature is finished, `/delivery:tech-lead <slug> close` deletes its task files and plan and
+When a feature is finished, `/delivery:close <slug>` deletes its task files and plan and
 condenses `architecture.md`. Commits, PR descriptions and code stay forever, so they must make
 sense without those files:
 

@@ -77,6 +77,6 @@ are in "Contracts to implement" above; don't repeat them.>
 ## Definition of done
 - [ ] All acceptance criteria met and listed tests implemented
 - [ ] Project test, lint, type-check and format commands pass
-- [ ] Code follows the coding standards of `/delivery:developer`
+- [ ] Code follows the coding standards of `/delivery:implement`
 - [ ] No changes outside the scope above
 - [ ] `status: done` set in this file within the same PR

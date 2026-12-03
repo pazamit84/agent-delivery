@@ -8,12 +8,12 @@ It contains only skills (Markdown), with no code, build or tests. `README.md` de
 - `.claude-plugin/plugin.json`: the plugin manifest. Bump `version` on every release, otherwise
   installed copies don't update.
 - `.claude-plugin/marketplace.json`: lists this repository (`"source": "./"`) as the plugin.
-- `skills/<name>/SKILL.md`: one skill per pipeline role, plus `board`. Skills are invoked as
-  `/delivery:<name>`, so refer to them with that prefix.
-- `skills/board/protocol.md`: the git-only task board, used by `board`, `developer` and the
-  tech lead's close mode.
-- `skills/tech-lead/detail.md` and `close.md`: the tech lead's less common modes, read only when
-  that mode is invoked. `skills/tech-lead/examples/` holds a finished task file as a model.
+- `skills/<name>/SKILL.md`: one skill per pipeline step (`spec`, `design`, `plan`, `implement`,
+  `close`), plus `board`. Skills are invoked as `/delivery:<name>`, so refer to them with that
+  prefix.
+- `skills/board/protocol.md`: the git-only task board, used by `board`, `implement` and `close`.
+- `skills/plan/detail.md`: the plan skill's less common detail mode, read only when that mode is
+  invoked. `skills/plan/examples/` holds a finished task file as a model.
 
 ## Rules for changing the skills
 
@@ -23,7 +23,7 @@ It contains only skills (Markdown), with no code, build or tests. `README.md` de
   templates refer to commands (`/delivery:board status`) instead of paths.
 - Keep the approval rules intact: agents always write `status: draft` and never approve on their
   own initiative.
-- The "Gate check" sections of `software-architect` and `tech-lead` are deliberately duplicated so
+- The "Gate check" sections of `design` and `plan` are deliberately duplicated so
   each skill is self-contained. Keep their wording identical apart from the file they check and
   the work they hold back.
 - `protocol.md` is the only description of task states and claim procedures. Other skills link to

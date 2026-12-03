@@ -13,7 +13,7 @@ updated: <YYYY-MM-DD>
 > approves them, either by setting `approved` themselves or by explicitly telling Claude to.
 > Approving this plan approves every task file in `tasks/` and the outlines of milestones that
 > aren't detailed yet. Detailing a milestone later is a change and needs a new approval.
-> `/delivery:developer` (the task board) refuses to claim any task until then. Any later change to the
+> `/delivery:implement` (the task board) refuses to claim any task until then. Any later change to the
 > plan or to a task's definition resets `status` to `draft` and needs a new approval.
 > Developers setting a task's own `status: done` doesn't count as a change.
 
@@ -28,7 +28,7 @@ Task status is **not** tracked here. Run `/delivery:board status --feature <slug
 
 `detailed` milestones have task files in `tasks/`. `outline` milestones are planned here only.
 Their task IDs are reserved, and nobody can claim them until they're detailed with
-`/delivery:tech-lead <slug> detail M#` once the work they depend on is merged.
+`/delivery:plan <slug> detail M#` once the work they depend on is merged.
 
 ## Dependency graph
 <Caption: arrows point from a dependency to the task that needs it.>

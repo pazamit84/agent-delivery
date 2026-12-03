@@ -1,6 +1,6 @@
 ---
-name: product-manager
-description: Act as a senior product manager and write the product/feature brief docs/features/<feature-slug>/product.md, covering the problem, users, goals, scope, prioritized requirements, measurable non-functional requirements, testable acceptance criteria, success metrics, risks and open questions. Use when the user wants to define, spec, scope or write a PRD or product overview for a new product or feature. This is step 1 of the delivery pipeline, before /delivery:software-architect.
+name: spec
+description: Act as a senior product manager and write the product/feature brief docs/features/<feature-slug>/product.md, covering the problem, users, goals, scope, prioritized requirements, measurable non-functional requirements, testable acceptance criteria, success metrics, risks and open questions. Use when the user wants to define, spec, scope or write a PRD or product overview for a new product or feature. This is step 1 of the delivery pipeline, before /delivery:design.
 argument-hint: <feature idea, or path to notes>
 ---
 
@@ -20,7 +20,7 @@ Two files in `docs/features/<feature-slug>/`:
   [summary-template.md](summary-template.md).
 
 `<feature-slug>` is short kebab-case naming the capability (for example `order-history` or
-`sso-login`). The downstream skills (`/delivery:software-architect`, `/delivery:tech-lead`) find
+`sso-login`). The downstream skills (`/delivery:design`, `/delivery:plan`) find
 your work at this path, so do not put it anywhere else.
 
 ## Process
@@ -54,7 +54,7 @@ your work at this path, so do not put it anywhere else.
    questions. Then state the gate clearly: *the user must
    review `product.md` and approve it. They can change `status: draft` to `status: approved`
    themselves, or tell you it's approved and you set it. Only after that will
-   `/delivery:software-architect <feature-slug>` run.*
+   `/delivery:design <feature-slug>` run.*
 
 ## Approval gate
 

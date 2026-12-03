@@ -1,8 +1,19 @@
-# Close workflow
+---
+name: close
+description: Close a delivered feature once every one of its tasks is merged. Replace docs/features/<feature-slug>/plan.md, the task files and architecture.md with a short decisions.md delivery record (what shipped, key decisions, where each part lives in the code, the PRs that delivered it, a pinned SHA for the full docs), and open a PR that removes the coordination files. Use when the user asks to close, finish, wrap up or clean up a delivered feature. This is step 5 of the pipeline, after every /delivery:implement task is merged.
+argument-hint: <feature-slug>
+---
 
-Use this for `/delivery:tech-lead <slug> close`, once every task of the feature is merged. It
-removes the files that only coordinated the work, keeps what future work needs, and leaves nothing
-in the repository that points at a deleted file.
+# Close
+
+Close a feature once every one of its tasks is merged. Remove the files that only coordinated the
+work, keep what future work needs, and leave nothing in the repository that points at a deleted
+file.
+
+Arguments: $ARGUMENTS
+
+If no slug was given, pick the feature that has a `plan.md` and whose tasks are all `done`. If
+there are several, ask which one.
 
 1. **Check that the feature is finished.** Run `git fetch origin`. Read the board for the feature
    with the **Read the board** procedure of
@@ -28,7 +39,7 @@ in the repository that points at a deleted file.
    and link to it from `decisions.md`.
 6. **Remove the coordination files** with `git rm`: `plan.md`, `plan-summary.md`, `tasks/`,
    `architecture.md` and `architecture-summary.md`. Keep `product.md` and `product-summary.md`
-   unchanged: `/delivery:product-manager` reads them to spot overlapping features, and editing
+   unchanged: `/delivery:spec` reads them to spot overlapping features, and editing
    them would reset their approval. If the user wants to keep `architecture.md`, keep it and add
    this line under its title instead of removing it: `> Historical: the design approved before
    implementation. The code is authoritative; see decisions.md.`
